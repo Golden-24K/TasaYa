@@ -1,0 +1,587 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    overflow-x: hidden;
+    padding-bottom: 80px;
+}
+
+/* Header */
+.header {
+    background: #0a0a0a;
+    padding: 15px 20px;
+    border-bottom: 1px solid #1a1a1a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 28px;
+    color: #00d4ff;
+}
+
+.header h1 {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.notif-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Rate Display */
+.rate-display {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid #2a2a4e;
+}
+
+.rate-label {
+    color: #888;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.currency-tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab {
+    background: #0a0a0a;
+    border: 2px solid #2a2a4e;
+    color: #888;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    background: #00d4ff;
+    border-color: #00d4ff;
+    color: #0a0a0a;
+}
+
+.rate-value {
+    margin: 20px 0;
+}
+
+#rateAmount {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.rate-status {
+    color: #4ade80;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.status-dot {
+    color: #4ade80;
+    margin-right: 5px;
+}
+
+.update-rate-btn {
+    background: #00d4ff;
+    color: #0a0a0a;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.2s;
+}
+
+.update-rate-btn:active {
+    transform: scale(0.98);
+}
+
+/* Quick Calc */
+.quick-calc {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.quick-calc h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.quick-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.quick-input input {
+    flex: 1;
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.currency-label {
+    background: #00d4ff;
+    color: #0a0a0a;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+}
+
+.quick-result {
+    background: #0a0a0a;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#quickResult {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+/* Calculator Section */
+.calc-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.calc-title {
+    color: #00d4ff;
+    font-size: 16px;
+}
+
+.calc-display {
+    background: #1a1a1a;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.display-amount {
+    font-size: 56px;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.display-bs {
+    font-size: 20px;
+    color: #888;
+}
+
+.tax-options {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.toggle input {
+    display: none;
+}
+
+.slider {
+    width: 50px;
+    height: 26px;
+    background: #2a2a2a;
+    border-radius: 13px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.slider:before {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 2px;
+    top: 2px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+    background: #00d4ff;
+}
+
+.toggle input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+.toggle-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Calculator Buttons */
+.calculator {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.calculator button {
+    background: #1a1a1a;
+    border: none;
+    color: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.calculator button:active {
+    background: #2a2a2a;
+    transform: scale(0.95);
+}
+
+.btn-clear {
+    background: #2a1a1a !important;
+    color: #ff6b6b !important;
+}
+
+.btn-swap {
+    background: #00d4ff !important;
+    color: #0a0a0a !important;
+}
+
+.btn-delete {
+    background: #1a2a1a !important;
+}
+
+/* Calc Breakdown */
+.calc-breakdown {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.calc-breakdown p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.total-line {
+    font-size: 20px !important;
+    font-weight: 700;
+    color: #4ade80;
+    margin-top: 15px !important;
+    padding-top: 15px;
+    border-top: 1px solid #2a2a2a;
+}
+
+/* Discount Section */
+.discount-header {
+    margin-bottom: 20px;
+}
+
+.discount-header h3 {
+    font-size: 20px;
+}
+
+.discount-input-group {
+    margin-bottom: 20px;
+}
+
+.discount-input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #888;
+    font-size: 14px;
+}
+
+.discount-input-group input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.discount-options {
+    margin-bottom: 20px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: 20px;
+    height: 20px;
+}
+
+.discount-result {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.disc-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.disc-line.discount {
+    color: #ff6b6b;
+}
+
+.disc-line.igtf {
+    color: #00d4ff;
+}
+
+.disc-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0 0;
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+/* Finance Section */
+.finance-header {
+    margin-bottom: 20px;
+}
+
+.bank-info, .input-group {
+    margin-bottom: 15px;
+}
+
+.bank-info label, .input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #888;
+    font-size: 14px;
+}
+
+.bank-info select, .input-group input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.payment-calc {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.payment-calc h4 {
+    margin-bottom: 15px;
+}
+
+.currency-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.curr-btn {
+    flex: 1;
+    background: #0a0a0a;
+    border: 2px solid #2a2a2a;
+    color: #888;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.curr-btn.active {
+    background: #00d4ff;
+    border-color: #00d4ff;
+    color: #0a0a0a;
+}
+
+#paymentAmount {
+    width: 100%;
+    background: #0a0a0a;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.payment-total {
+    text-align: center;
+    padding: 20px;
+    background: #0a0a0a;
+    border-radius: 10px;
+}
+
+.payment-total p {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#paymentTotal {
+    font-size: 36px;
+    color: #4ade80;
+}
+
+.send-btn {
+    width: 100%;
+    background: #4ade80;
+    color: #0a0a0a;
+    border: none;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+.send-btn:active {
+    transform: scale(0.98);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0a0a0a;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px 15px;
+    transition: all 0.3s;
+}
+
+.nav-btn.active {
+    color: #00d4ff;
+}
+
+.nav-icon {
+    font-size: 24px;
+}
+
+.nav-text {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .display-amount {
+        font-size: 42px;
+    }
+    
+    #rateAmount {
+        font-size: 36px;
+    }
+    
+    .calculator button {
+        padding: 20px;
+    }
+}

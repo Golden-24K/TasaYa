@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>NodoCambio Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <span class="logo">₿</span>
+            <h1>NodoCambio</h1>
+            <button class="notif-btn" onclick="showNotifications()">🔔</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio" class="section active">
+            <div class="rate-display">
+                <p class="rate-label">TASA OFICIAL BCV</p>
+                <div class="currency-tabs">
+                    <button class="tab active" onclick="setCurrency('USD')">USD</button>
+                    <button class="tab" onclick="setCurrency('EUR')">EUR</button>
+                    <button class="tab" onclick="setCurrency('USDT')">USDT</button>
+                </div>
+                <div class="rate-value">
+                    <span id="rateAmount">Bs. 446.80</span>
+                </div>
+                <div class="rate-status">
+                    <span class="status-dot">●</span> Tasa sincronizada y verificada
+                </div>
+                <button class="update-rate-btn" onclick="updateRate()">
+                    🔄 Actualizar Tasa
+                </button>
+            </div>
+
+            <div class="quick-calc">
+                <h3>Conversión Rápida</h3>
+                <div class="quick-input">
+                    <input type="number" id="quickAmount" placeholder="0.00" oninput="quickConvert()">
+                    <span class="currency-label" id="quickFromCurr">USD</span>
+                </div>
+                <div class="quick-result">
+                    <span id="quickResult">Bs. 0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CALCULADORA -->
+        <section id="calculadora" class="section">
+            <div class="calc-header">
+                <p class="calc-title">De $ a Bolívares</p>
+            </div>
+            
+            <div class="calc-display">
+                <div class="display-amount" id="calcDisplay">0</div>
+                <div class="display-bs" id="calcResult">Bs. 0.00</div>
+            </div>
+
+            <div class="tax-options">
+                <label class="toggle">
+                    <input type="checkbox" id="igtfToggle" onchange="calculate()">
+                    <span class="slider"></span>
+                    <span class="toggle-label">IGTF 3%</span>
+                </label>
+                <label class="toggle">
+                    <input type="checkbox" id="ivaToggle" onchange="calculate()">
+                    <span class="slider"></span>
+                    <span class="toggle-label">IVA 16%</span>
+                </label>
+            </div>
+
+            <div class="calculator">
+                <button class="btn-clear" onclick="clearCalc()">C</button>
+                <button class="btn-swap" onclick="swapConversion()">⇄</button>
+                <button class="btn-delete" onclick="deleteDigit()">⌫</button>
+                
+                <button onclick="addDigit('7')">7</button>
+                <button onclick="addDigit('8')">8</button>
+                <button onclick="addDigit('9')">9</button>
+                
+                <button onclick="addDigit('4')">4</button>
+                <button onclick="addDigit('5')">5</button>
+                <button onclick="addDigit('6')">6</button>
+                
+                <button onclick="addDigit('1')">1</button>
+                <button onclick="addDigit('2')">2</button>
+                <button onclick="addDigit('3')">3</button>
+                
+                <button onclick="addDigit('00')">00</button>
+                <button onclick="addDigit('0')">0</button>
+                <button onclick="addDigit('.')">.</button>
+            </div>
+
+            <div class="calc-breakdown" id="calcBreakdown">
+                <p>Base: $<span id="baseAmount">0.00</span></p>
+                <p id="igtfLine" style="display:none; color:#ff6b6b">IGTF (+3%): Bs. <span id="igtfAmount">0.00</span></p>
+                <p id="ivaLine" style="display:none; color:#4ecdc4">IVA (+16%): Bs. <span id="ivaAmount">0.00</span></p>
+                <p class="total-line">Total: <span id="totalAmount">Bs. 0.00</span></p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DESCUENTO -->
+        <section id="descuento" class="section">
+            <div class="discount-header">
+                <h3>Calculadora con Descuento</h3>
+            </div>
+
+            <div class="discount-input-group">
+                <label>Monto en Divisas</label>
+                <input type="number" id="discAmount" placeholder="0.00" oninput="calculateDiscount()">
+            </div>
+
+            <div class="discount-input-group">
+                <label>Descuento (%)</label>
+                <input type="number" id="discPercent" placeholder="5" value="5" oninput="calculateDiscount()">
+            </div>
+
+            <div class="discount-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="discIGTF" onchange="calculateDiscount()">
+                    Aplicar IGTF 3%
+                </label>
+            </div>
+
+            <div class="discount-result">
+                <div class="disc-line">
+                    <span>Monto Original:</span>
+                    <span id="discOriginal">$0.00</span>
+                </div>
+                <div class="disc-line discount">
+                    <span>Descuento:</span>
+                    <span id="discDiscount">-$0.00</span>
+                </div>
+                <div class="disc-line">
+                    <span>Subtotal:</span>
+                    <span id="discSubtotal">$0.00</span>
+                </div>
+                <div class="disc-line igtf" id="discIGTFLine" style="display:none">
+                    <span>IGTF 3%:</span>
+                    <span id="discIGTFAmount">Bs. 0.00</span>
+                </div>
+                <div class="disc-total">
+                    <span>Total a Pagar:</span>
+                    <span id="discTotal">Bs. 0.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN FINANZAS -->
+        <section id="finanzas" class="section">
+            <div class="finance-header">
+                <h3>Datos de Pago Móvil</h3>
+            </div>
+
+            <div class="bank-info">
+                <label>Selecciona tu Banco</label>
+                <select id="bankSelect">
+                    <option value="">Seleccionar...</option>
+                    <option value="mercantil">Mercantil</option>
+                    <option value="bbva">BBVA</option>
+                    <option value="provincial">Provincial</option>
+                    <option value="banesco">Banesco</option>
+                    <option value="venezuela">Banco de Venezuela</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Cédula</label>
+                <input type="text" id="cedula" placeholder="V-12345678">
+            </div>
+
+            <div class="input-group">
+                <label>Teléfono</label>
+                <input type="tel" id="telefono" placeholder="0414-1234567">
+            </div>
+
+            <div class="payment-calc">
+                <h4>Calculadora de Cobro</h4>
+                <div class="currency-selector">
+                    <button class="curr-btn active" onclick="setPaymentCurrency('BCV')">BCV</button>
+                    <button class="curr-btn" onclick="setPaymentCurrency('EUR')">EUR €</button>
+                    <button class="curr-btn" onclick="setPaymentCurrency('USDT')">USDT ◈</button>
+                </div>
+                <input type="number" id="paymentAmount" placeholder="Monto en Divisas" oninput="calculatePayment()">
+                <div class="payment-total">
+                    <p>Monto Total en Bolívares</p>
+                    <h2 id="paymentTotal">Bs. 0.00</h2>
+                </div>
+            </div>
+
+            <button class="send-btn" onclick="sendPayment()">
+                <span>Enviar</span>
+                <span>→</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showSection('inicio')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Inicio</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('calculadora')">
+            <span class="nav-icon">🧮</span>
+            <span class="nav-text">Calculadora</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('descuento')">
+            <span class="nav-icon">🏷️</span>
+            <span class="nav-text">Descuento</span>
+        </button>
+        <button class="nav-btn" onclick="showSection('finanzas')">
+            <span class="nav-icon">🏛️</span>
+            <span class="nav-text">Finanzas</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
